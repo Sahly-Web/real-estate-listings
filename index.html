@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Real Estate Listings | Sahly Web</title><style>
+:root{--bg:#f4f7fb;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--pri:#0ea5e9;--pri2:#0369a1;--bd:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--sh:0 4px 20px rgba(15,27,45,.08)}
+[data-theme=dark]{--bg:#050d1f;--card:#0d1a33;--tx:#e6f0ff;--mut:#8aa0c0;--bd:#1b2c4d;--sh:0 4px 20px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}.brand i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#22d3ee,#0369a1);display:inline-block}
+main{max-width:1100px;margin:0 auto;padding:24px}h1{margin:0 0 4px;font-size:26px}p.sub{margin:0 0 20px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:var(--sh)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g3{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;background:var(--pri);color:#fff}button:hover{background:var(--pri2)}
+button.ghost{background:transparent;color:var(--tx);border:1px solid var(--bd)}button.ghost:hover{background:var(--bg)}button.bad{background:var(--bad)}button.sm{padding:5px 10px;font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);font-size:14px}th{color:var(--mut);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--bg);border:1px solid var(--bd)}
+.stat{font-size:26px;font-weight:700}.mut{color:var(--mut)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.ok{color:var(--ok)}.neg{color:var(--bad)}.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar>b{display:block;height:100%;background:var(--pri)}
+footer{text-align:center;color:var(--mut);padding:30px;font-size:13px}
+@media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}}
+</style></head><body>
+<header><div class="brand"><i></i><span>Sahly Web</span></div><button id="tt" class="ghost sm" title="Day / night">Day / Night</button></header>
+<main><h1>Real Estate Listings</h1><p class="sub">Filter by type, price and bedrooms, sort results and save favorites.</p>
+<div class="card"><div class="grid g4"><div><label>Type</label><select id="ty"><option>All</option><option>Apartment</option><option>Villa</option><option>Office</option></select></div><div><label>Max price: <b id="pl"></b></label><input type="range" id="mp" min="50000" max="1000000" step="10000" value="1000000"></div><div><label>Min bedrooms</label><select id="bd"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div><div><label>Sort</label><select id="so"><option value="a">Price low to high</option><option value="d">Price high to low</option></select></div></div><label><input type="checkbox" id="fv" style="width:auto"> Favorites only</label></div><br>
+<div class="grid g3" id="ls"></div><div id="md" class="card" style="display:none;position:fixed;inset:15% 20%;z-index:9;overflow:auto"></div></main><footer>Built by Sahly Web. Fast, modern websites and web systems.</footer>
+<script>const K='re_';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('sw_'+K+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem('sw_'+K+k,JSON.stringify(v))};
+const uid=()=>Math.random().toString(36).slice(2,9),money=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function theme(t){document.documentElement.dataset.theme=t;localStorage.setItem('sw_theme',t)}
+theme(localStorage.getItem('sw_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#tt').onclick=()=>theme(document.documentElement.dataset.theme=='dark'?'light':'dark');
+function csv(name,rows){const t=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;a.click()}
+
+
+const P=[['Modern flat, New Cairo','Apartment',185000,3,'New Cairo','🏢'],['Garden villa, Sheikh Zayed','Villa',620000,5,'Sheikh Zayed','🏡'],['Studio, Zamalek','Apartment',95000,1,'Zamalek','🏙️'],['Office floor, Smart Village','Office',310000,0,'Giza','🏬'],['Family apartment, Maadi','Apartment',160000,3,'Maadi','🏢'],['Beach villa, North Coast','Villa',480000,4,'North Coast','🏖️'],['Duplex, 6th October','Apartment',140000,4,'6th October','🏠'],['Small office, Downtown','Office',85000,0,'Cairo','🏢']];
+let F=store.get('f',[]);
+function draw(){const t=$('#ty').value,m=+$('#mp').value,b=+$('#bd').value;$('#pl').textContent=money(m).slice(0,-3);let l=P.map((p,i)=>({p,i})).filter(({p,i})=>(t=='All'||p[1]==t)&&p[2]<=m&&p[3]>=b&&(!$('#fv').checked||F.includes(i)));l.sort((a,c)=>$('#so').value=='a'?a.p[2]-c.p[2]:c.p[2]-a.p[2]);
+$('#ls').innerHTML=l.map(({p,i})=>`<div class=card><div style="font-size:54px;text-align:center">${p[5]}</div><b>${p[0]}</b><div class=mut>${p[1]} | ${p[3]} bed | ${p[4]}</div><div class="row sp"><span class=stat style="font-size:20px">${money(p[2]).slice(0,-3)}</span><span class=row><button class="sm ghost" data-f=${i}>${F.includes(i)?'Saved':'Save'}</button><button class=sm data-o=${i}>View</button></span></div></div>`).join('')||'<p class=mut>No properties match.</p>';
+$$('[data-f]').forEach(b=>b.onclick=()=>{const i=+b.dataset.f;F=F.includes(i)?F.filter(x=>x!=i):[...F,i];store.set('f',F);draw()});
+$$('[data-o]').forEach(b=>b.onclick=()=>{const p=P[b.dataset.o],d=$('#md');d.style.display='block';d.innerHTML=`<h2>${p[5]} ${p[0]}</h2><p>${p[1]} in ${p[4]}, ${p[3]} bedrooms.</p><p class=stat>${money(p[2]).slice(0,-3)}</p><p>Monthly payment estimate (20 years, 8% interest): <b>${money(p[2]*0.8*0.008364)}</b></p><button id=cl>Close</button>`;$('#cl').onclick=()=>d.style.display='none'})}
+$$('#ty,#mp,#bd,#so,#fv').forEach(x=>x.oninput=draw);draw();</script></body></html>
