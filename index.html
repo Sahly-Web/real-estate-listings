@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Real Estate Listings | Sahly Web</title><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Real Estate Listings | Sahly Web</title><style>
 :root{--bg:#f4f7fb;--card:#fff;--tx:#0f1b2d;--mut:#64748b;--pri:#0ea5e9;--pri2:#0369a1;--bd:#e2e8f0;--ok:#16a34a;--bad:#dc2626;--sh:0 4px 20px rgba(15,27,45,.08)}
 [data-theme=dark]{--bg:#050d1f;--card:#0d1a33;--tx:#e6f0ff;--mut:#8aa0c0;--bd:#1b2c4d;--sh:0 4px 20px rgba(0,0,0,.4)}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
@@ -18,10 +18,10 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 8px
 footer{text-align:center;color:var(--mut);padding:30px;font-size:13px}
 @media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}}
 </style></head><body>
-<header><div class="brand"><i></i><span>Sahly Web</span></div><button id="tt" class="ghost sm" title="Day / night">Day / Night</button></header>
+<div dir="rtl" lang="ar" style="background:#0D3B66;color:#fff;text-align:center;font:600 13px/1.6 Tahoma,Arial,sans-serif;padding:6px 12px">نموذج تجريبي من سهلي ويب — المحتوى والبيانات للعرض فقط · <a href="https://sahly-web.github.io/sahlyweb/" style="color:#9fc6ff">الموقع الرئيسي</a></div><header><div class="brand"><i></i><span>Sahly Web</span></div><button id="tt" class="ghost sm" title="Day / night">Day / Night</button></header>
 <main><h1>Real Estate Listings</h1><p class="sub">Filter by type, price and bedrooms, sort results and save favorites.</p>
 <div class="card"><div class="grid g4"><div><label>Type</label><select id="ty"><option>All</option><option>Apartment</option><option>Villa</option><option>Office</option></select></div><div><label>Max price: <b id="pl"></b></label><input type="range" id="mp" min="50000" max="1000000" step="10000" value="1000000"></div><div><label>Min bedrooms</label><select id="bd"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div><div><label>Sort</label><select id="so"><option value="a">Price low to high</option><option value="d">Price high to low</option></select></div></div><label><input type="checkbox" id="fv" style="width:auto"> Favorites only</label></div><br>
-<div class="grid g3" id="ls"></div><div id="md" class="card" style="display:none;position:fixed;inset:15% 20%;z-index:9;overflow:auto"></div></main><footer>Built by Sahly Web. Fast, modern websites and web systems.</footer>
+<div class="grid g3" id="ls"></div><div id="md" class="card" style="display:none;position:fixed;inset:15% 20%;z-index:9;overflow:auto"></div></main><footer>Built by Sahly Web. Fast, modern websites and web systems. · <a href="https://sahly-web.github.io/sahlyweb/NOTICE" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">الرخص والاعتمادات</a></footer>
 <script>const K='re_';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const APP='real-estate-listings',API='https://script.google.com/macros/s/AKfycbwpT0Amo_Xc-Fg2Ik3J-rYIIhc0HmmiUy5IYveNik9T4Whx3B68ebyV0zc1dE0thWKNbQ/exec',SHEET='https://docs.google.com/spreadsheets/d/1tU1YXVcjD-b0df1LI5qC1SatX_s4Hl50t_HmQlcNhtE/edit';
